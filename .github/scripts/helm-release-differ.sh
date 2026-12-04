@@ -123,6 +123,13 @@ _resources() {
 entry() {
     local comments=
 
+    # HelmReleases using chartRef (OCIRepository) have no chart/version to template here
+    if [[ $(yq eval '.spec.chartRef.kind // ""' "${target_file}") != "" ]]; then
+        # shellcheck disable=SC2016
+        printf 'Path: `%s`\n\n```\nSkipped: chartRef releases are not supported by this differ\n```\n' "${target_file}"
+        return
+    fi
+
     source_chart_name=$(chart_name "${source_file}")
     source_chart_version=$(chart_version "${source_file}")
     source_chart_registry_url=$(chart_registry_url "${source_file}")
