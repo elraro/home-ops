@@ -28,14 +28,3 @@ spec:
     dashboard:
       enabled: true
       replicaCount: 1
-      ingress:
-        enabled: true
-        ingressClassName: internal
-        hosts:
-          - host: "goldilocks.${SECRET_DOMAIN}"
-            paths:
-              - path: /
-                type: ImplementationSpecific
-        tls:
-          - hosts:
-              - "goldilocks.${SECRET_DOMAIN}"

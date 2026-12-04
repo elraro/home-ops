@@ -39,20 +39,18 @@ spec:
         ports:
           http:
             port: 7878
-    ingress:
+    route:
       main:
-        className: "internal"
-        hosts:
-          - host: &host "radarr.internal.${SECRET_DOMAIN}"
-            paths:
-              - path: /
-                pathType: Prefix
-                service:
-                  identifier: main
-                  port: http
-        tls:
-          - hosts:
-              - *host
+        hostnames:
+          - "radarr.internal.${SECRET_DOMAIN}"
+        parentRefs:
+          - name: internal
+            namespace: networking
+            sectionName: https
+        rules:
+          - backendRefs:
+              - identifier: main
+                port: 7878
     defaultPodOptions:
       securityContext:
         runAsUser: 1000

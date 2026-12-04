@@ -1,0 +1,133 @@
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: ClientTrafficPolicy
+metadata:
+  name: internal
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: internal
+  tls:
+    minVersion: "1.2"
+  timeout:
+    http:
+      requestReceivedTimeout: 120s
+      idleTimeout: 120s
+  headers:
+    lateResponseHeaders:
+      set:
+        - name: Strict-Transport-Security
+          value: max-age=31449600; includeSubDomains; preload
+        - name: X-Robots-Tag
+          value: noindex, nofollow, nosnippet, noarchive
+        - name: Cache-Control
+          value: no-store
+        - name: X-Frame-Options
+          value: DENY
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: X-XSS-Protection
+          value: 1; mode=block
+        - name: Referrer-Policy
+          value: no-referrer
+        - name: X-DNS-Prefetch-Control
+          value: "off"
+        - name: Permissions-Policy
+          value: interest-cohort=()
+        - name: Cross-Origin-Opener-Policy
+          value: same-origin
+        - name: Cross-Origin-Resource-Policy
+          value: same-site
+        - name: Cross-Origin-Embedder-Policy
+          value: require-corp
+      remove:
+        - Server
+        - X-Powered-By
+        - X-AspNet-Version
+        - X-AspNetMvc-Version
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: ClientTrafficPolicy
+metadata:
+  name: external
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: external
+  tls:
+    minVersion: "1.2"
+  timeout:
+    http:
+      requestReceivedTimeout: 120s
+      idleTimeout: 120s
+  headers:
+    lateResponseHeaders:
+      set:
+        - name: Strict-Transport-Security
+          value: max-age=31449600; includeSubDomains; preload
+        - name: X-Robots-Tag
+          value: noindex, nofollow, nosnippet, noarchive
+        - name: Cache-Control
+          value: no-store
+        - name: X-Frame-Options
+          value: DENY
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: X-XSS-Protection
+          value: 1; mode=block
+        - name: Referrer-Policy
+          value: no-referrer
+        - name: X-DNS-Prefetch-Control
+          value: "off"
+        - name: Permissions-Policy
+          value: interest-cohort=()
+        - name: Cross-Origin-Opener-Policy
+          value: same-origin
+        - name: Cross-Origin-Resource-Policy
+          value: same-site
+      remove:
+        - Server
+        - X-Powered-By
+        - X-AspNet-Version
+        - X-AspNetMvc-Version
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: default
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: internal
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: external
+  compression:
+    - type: Brotli
+    - type: Gzip
+  timeout:
+    http:
+      requestTimeout: 10m
+---
+# Block AI crawlers, taken from https://github.com/superseriousbusiness/gotosocial/blob/main/internal/web/robots.go
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: block-ai-crawlers
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: internal
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: external
+  authorization:
+    defaultAction: Allow
+    rules:
+      - name: ai-crawlers
+        action: Deny
+        cel: request.headers['user-agent'].matches('(?i)(GPTBot|ChatGPT-User|Google-Extended|CCBot|Omgilibot|FacebookBot)')

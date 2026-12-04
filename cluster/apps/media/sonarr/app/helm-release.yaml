@@ -41,21 +41,18 @@ spec:
           http:
             port: 8989
 
-    ingress:
+    route:
       main:
-        className: "internal"
-        hosts:
-          - host: &host "sonarr.internal.${SECRET_DOMAIN}"
-            paths:
-              - path: /
-                pathType: Prefix
-                service:
-                  identifier: main
-                  port: http
-        tls:
-          - hosts:
-              - *host
-
+        hostnames:
+          - "sonarr.internal.${SECRET_DOMAIN}"
+        parentRefs:
+          - name: internal
+            namespace: networking
+            sectionName: https
+        rules:
+          - backendRefs:
+              - identifier: main
+                port: 8989
     defaultPodOptions:
       securityContext:
         runAsUser: 1000

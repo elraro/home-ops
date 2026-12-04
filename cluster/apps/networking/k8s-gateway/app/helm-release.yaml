@@ -19,6 +19,7 @@ spec:
     fullnameOverride: k8s-gateway
     domain: ${SECRET_DOMAIN}
     ttl: 1
+    watchedResources: ["HTTPRoute", "Service"]
     service:
       type: LoadBalancer
       port: 53

@@ -48,19 +48,18 @@ spec:
         ports:
           http:
             port: 34400
-    ingress:
+    route:
       app:
-        className: "internal"
-        hosts:
-          - host: &host "threadfin.internal.${SECRET_DOMAIN}"
-            paths:
-              - path: /
-                service:
-                  identifier: app
-                  port: http
-        tls:
-          - hosts:
-              - *host
+        hostnames:
+          - "threadfin.internal.${SECRET_DOMAIN}"
+        parentRefs:
+          - name: internal
+            namespace: networking
+            sectionName: https
+        rules:
+          - backendRefs:
+              - identifier: app
+                port: 34400
     persistence:
       data:
         enabled: true

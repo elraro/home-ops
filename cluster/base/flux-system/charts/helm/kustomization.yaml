@@ -10,7 +10,6 @@ resources:
   - firefly-iii-charts.yaml
   - grafana-charts.yaml
   - infracloudio-charts.yaml
-  - ingress-nginx-charts.yaml
   - jetstack-charts.yaml
   - crowdsec-charts.yaml
   - k8s-gateway-charts.yaml

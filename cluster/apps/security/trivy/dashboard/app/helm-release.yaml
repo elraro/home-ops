@@ -31,16 +31,7 @@ spec:
             accessMode: ReadWriteOnce
             size: 10Gi
     ingress:
-      enabled: true
-      className: internal
-      hosts:
-        - host: &host trivy.internal.${SECRET_DOMAIN}
-          paths:
-            - path: /
-              pathType: Prefix
-      tls:
-        - hosts:
-            - *host
+      enabled: false
     resources:
       requests:
         cpu: 100m

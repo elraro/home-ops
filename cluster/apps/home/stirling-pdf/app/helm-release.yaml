@@ -50,25 +50,23 @@ spec:
           http:
             port: 8080
 
-    ingress:
+    route:
       app:
-        className: "internal"
         annotations:
           gethomepage.dev/enabled: "true"
-          gethomepage.dev/icon: sh-stirling-pdf
-          gethomepage.dev/name: Stirling PDF
-          gethomepage.dev/group: selfhosted
-        hosts:
-          - host: &host "stirling-pdf.internal.${SECRET_DOMAIN}"
-            paths:
-              - path: /
-                service:
-                  identifier: app
-                  port: http
-        tls:
-          - hosts:
-              - *host
-
+          gethomepage.dev/icon: "sh-stirling-pdf"
+          gethomepage.dev/name: "Stirling PDF"
+          gethomepage.dev/group: "selfhosted"
+        hostnames:
+          - "stirling-pdf.internal.${SECRET_DOMAIN}"
+        parentRefs:
+          - name: internal
+            namespace: networking
+            sectionName: https
+        rules:
+          - backendRefs:
+              - identifier: app
+                port: 8080
     persistence:
       configs:
         type: emptyDir

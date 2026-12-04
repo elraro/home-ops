@@ -44,21 +44,18 @@ spec:
           http:
             port: 3001
             protocol: TCP
-    ingress:
+    route:
       app:
-        enabled: true
-        className: "external"
-        hosts:
-          - host: &host "uptime-kuma.external.${SECRET_DOMAIN}"
-            paths:
-              - path: /
-                pathType: Prefix
-                service:
-                  identifier: app
-                  port: http
-        tls:
-          - hosts:
-              - *host
+        hostnames:
+          - "uptime-kuma.external.${SECRET_DOMAIN}"
+        parentRefs:
+          - name: external
+            namespace: networking
+            sectionName: https
+        rules:
+          - backendRefs:
+              - identifier: app
+                port: 3001
     persistence:
       data:
         enabled: true

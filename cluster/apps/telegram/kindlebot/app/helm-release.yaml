@@ -81,19 +81,22 @@ spec:
             port: 8080
             protocol: TCP
 
-    ingress:
+    route:
       main:
-        enabled: true
-        className: external
-        hosts:
-          - host: &host "botstelegram.external.${SECRET_DOMAIN}"
-            paths:
-              - path: "/${SECRET_KINDLEBOT_TOKEN}/"
-                pathType: Prefix
-        tls:
-          - hosts:
-              - *host
-
+        hostnames:
+          - "botstelegram.external.${SECRET_DOMAIN}"
+        parentRefs:
+          - name: external
+            namespace: networking
+            sectionName: https
+        rules:
+          - matches:
+              - path:
+                  type: PathPrefix
+                  value: "/${SECRET_KINDLEBOT_TOKEN}/"
+            backendRefs:
+              - identifier: main
+                port: 8080
     defaultPodOptions:
       securityContext:
         runAsUser: 0

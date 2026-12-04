@@ -2,10 +2,10 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: cluster-apps-nginx-certificates
+  name: cluster-apps-envoy-gateway
   namespace: flux-system
 spec:
-  path: ./cluster/apps/networking/nginx/certificates
+  path: ./cluster/apps/networking/envoy-gateway/app
   prune: true
   sourceRef:
     kind: GitRepository
@@ -18,26 +18,26 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: cluster-apps-nginx-external
+  name: cluster-apps-certificates
   namespace: flux-system
 spec:
-  interval: 10m
-  path: "./cluster/apps/networking/nginx/external"
+  path: ./cluster/apps/networking/envoy-gateway/certificates
   prune: true
   sourceRef:
     kind: GitRepository
     name: home-ops-kubernetes
   wait: true
-  dependsOn:
-    - name: cluster-apps-nginx-certificates
+  interval: 30m
+  retryInterval: 1m
+  timeout: 5m
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: cluster-apps-nginx-internal
+  name: cluster-apps-envoy-gateway-config
   namespace: flux-system
 spec:
-  path: ./cluster/apps/networking/nginx/internal
+  path: ./cluster/apps/networking/envoy-gateway/config
   prune: true
   sourceRef:
     kind: GitRepository
@@ -47,4 +47,5 @@ spec:
   retryInterval: 1m
   timeout: 5m
   dependsOn:
-    - name: cluster-apps-nginx-certificates
+    - name: cluster-apps-envoy-gateway
+    - name: cluster-apps-certificates

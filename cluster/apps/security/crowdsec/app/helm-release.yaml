@@ -107,20 +107,6 @@ spec:
     lapi:
       dashboard:
         enabled: false
-        ingress:
-          enabled: false
-          ingressClassName: "internal"
-          host: &hostdashboard "crowdsec-dashboard.internal.${SECRET_DOMAIN}"
-          tls:
-            - hosts:
-                - *hostdashboard
-      ingress:
-        enabled: true
-        ingressClassName: "internal"
-        host: &host "crowdsec.internal.${SECRET_DOMAIN}"
-        tls:
-          - hosts:
-              - *host
       env:
         - name: ENROLL_KEY
           value: "${CS_KEY}"
