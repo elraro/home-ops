@@ -52,6 +52,9 @@ spec:
           - name: external
             namespace: networking
             sectionName: https
+          - name: external
+            namespace: networking
+            sectionName: http
         rules:
           - backendRefs:
               - identifier: app

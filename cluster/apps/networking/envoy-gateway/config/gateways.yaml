@@ -41,12 +41,14 @@ spec:
       kind: EnvoyProxy
       name: external
   listeners:
+    # The upstream reverse proxy terminates TLS and forwards plain HTTP here,
+    # so public routes also attach to this listener instead of being redirected
     - name: http
       protocol: HTTP
       port: 80
       allowedRoutes:
         namespaces:
-          from: Same
+          from: All
     - name: https
       protocol: HTTPS
       port: 443

@@ -9,6 +9,9 @@ spec:
     - name: external
       namespace: networking
       sectionName: https
+    - name: external
+      namespace: networking
+      sectionName: http
   hostnames:
     - "botstelegram.${SECRET_DOMAIN}"
   rules:
