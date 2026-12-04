@@ -24,7 +24,7 @@ spec:
           main:
             image:
               repository: g33kphr33k/musicgrabber
-              tag: 4.4.3@sha256:ad641f514508cd24c2c7e92f5d91f05d60a4cf7767feee8b76ecbc7509284390
+              tag: 4.7.0@sha256:642c6f00535390b17195c51bdafd1651f0361463d9348fd6ec20bfbc295433d2
               pullPolicy: IfNotPresent
             env:
               TZ: "${TZ}"
