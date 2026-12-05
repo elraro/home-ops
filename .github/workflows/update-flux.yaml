@@ -23,13 +23,22 @@ jobs:
         run: |
           flux install --components-extra image-reflector-controller,image-automation-controller \
             --export > ./cluster/base/flux-system/gotk-components.yaml
-          VERSION="$(flux -v)"
-          echo "flux_version=$VERSION" >> $GITHUB_OUTPUT
+          VERSION="$(flux -v | awk '{print $NF}')"
+          sed -i -E "s|(flux2/manifests/install\?ref=)v[0-9.]+|\1v${VERSION#v}|" \
+            ./cluster/bootstrap/kustomization.yaml
+          echo "flux_version=v${VERSION#v}" >> "$GITHUB_OUTPUT"
       - name: Create Pull Request
+        id: cpr
         uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
           branch: update-flux
-          commit-message: Update to ${{ steps.update.outputs.flux_version }}
-          title: Update to ${{ steps.update.outputs.flux_version }}
+          commit-message: "chore(flux): update to ${{ steps.update.outputs.flux_version }}"
+          title: "chore(flux): update to ${{ steps.update.outputs.flux_version }}"
+          delete-branch: true
           body: |
-            ${{ steps.update.outputs.flux_version }}
+            Flux ${{ steps.update.outputs.flux_version }}: regenerated gotk-components.yaml and bumped the bootstrap ref.
+      - name: Merge Pull Request
+        if: steps.cpr.outputs.pull-request-number != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr merge "${{ steps.cpr.outputs.pull-request-number }}" --repo "${{ github.repository }}" --squash --delete-branch
