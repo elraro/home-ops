@@ -32,8 +32,8 @@ spec:
               mountPath: /config
             - name: nextcloud-data-volume
               mountPath: /data
-            - name: nextcloud-patches-volume
-              mountPath: /custom-cont-init.d
+#            - name: nextcloud-patches-volume
+#              mountPath: /custom-cont-init.d
           env:
             - name: PGID
               value: "1000"
