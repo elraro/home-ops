@@ -47,7 +47,7 @@ spec:
           restartPolicy: Never
           containers:
             - name: recycle
-              image: registry.suse.com/suse/kubectl:1.37@sha256:3e9b5037f5913f89e828a85cb41cffe9fc826ac8d01f5bc8a51b67bfde8ba0ba
+              image: registry.suse.com/suse/kubectl:1.37@sha256:eeb278989cee2babac7268f8c37807ed5c4a039c467a38e723fa801c4a47d177
               command:
                 - /bin/sh
                 - -c
