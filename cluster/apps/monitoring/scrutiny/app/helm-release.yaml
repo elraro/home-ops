@@ -25,7 +25,7 @@ spec:
           main:
             image:
               repository: ghcr.io/starosdev/scrutiny
-              tag: latest-omnibus@sha256:d22b79417a1f0bcbee8cc291c5e58ed2381e2407753d66ca7d46ed47339ab739
+              tag: latest-omnibus@sha256:07dc11a788d8f275373c98663249a7286b0c3fd5f014ba5f502bd332c9209ffd
             env:
               TZ: "${TZ}"
             envFrom:
