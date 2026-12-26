@@ -40,7 +40,7 @@ spec:
             env:
               TRUSTED_PROXIES: "**"
               FIREFLY_III_URL: "http://firefly-iii.home.svc.cluster.local:8080"
-              VANITY_URL: "https://firefly-iii.${SECRET_DOMAIN}"
+              VANITY_URL: "https://firefly-iii.internal.${SECRET_DOMAIN}"
               FIREFLY_III_ACCESS_TOKEN:
                 valueFrom:
                   secretKeyRef:
@@ -57,7 +57,7 @@ spec:
     route:
       main:
         hostnames:
-          - "firefly-iii-data-importer.${SECRET_DOMAIN}"
+          - "firefly-iii-data-importer.internal.${SECRET_DOMAIN}"
         parentRefs:
           - name: internal
             namespace: networking
