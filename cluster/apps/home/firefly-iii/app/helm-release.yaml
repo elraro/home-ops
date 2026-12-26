@@ -61,7 +61,7 @@ spec:
     route:
       main:
         hostnames:
-          - "firefly-iii.${SECRET_DOMAIN}"
+          - "firefly-iii.internal.${SECRET_DOMAIN}"
         parentRefs:
           - name: internal
             namespace: networking
@@ -73,9 +73,7 @@ spec:
     persistence:
       data:
         enabled: true
-        type: custom
-        volumeSpec:
-          hostPath:
-            type: DirectoryOrCreate
-            path: /home/elraro/home-ops/volumes/firefly-iii/upload
-        mountPath: /var/www/html/firefly-iii/storage/upload
+        type: hostPath
+        hostPath: /home/elraro/home-ops/volumes/firefly-iii/upload
+        globalMounts:
+          - path: /var/www/html/firefly-iii/storage/upload

@@ -51,9 +51,7 @@ spec:
     persistence:
       data:
         enabled: true
-        type: custom
-        volumeSpec:
-          hostPath:
-            type: DirectoryOrCreate
-            path: /mnt/sdc1/postgresql_firefly-iii
-        mountPath: /var/lib/postgresql/data
+        type: hostPath
+        hostPath: /mnt/sdc1/postgresql_firefly-iii
+        globalMounts:
+          - path: /var/lib/postgresql/data
