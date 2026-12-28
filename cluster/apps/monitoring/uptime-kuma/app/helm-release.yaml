@@ -33,10 +33,10 @@ spec:
                 protocol: TCP
             resources:
               requests:
-                cpu: 10m
-                memory: 50Mi
-              limits:
+                cpu: 100m
                 memory: 150Mi
+              limits:
+                memory: 500Mi
     service:
       app:
         controller: uptime-kuma
