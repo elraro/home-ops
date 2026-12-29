@@ -71,6 +71,9 @@ spec:
         - namespace: home
           podName: home-assistant-*
           program: home-assistant
+        - namespace: monitoring
+          podName: uptime-kuma-*
+          program: uptime-kuma
       additionalAcquisition:
         - source: file
           filenames:
