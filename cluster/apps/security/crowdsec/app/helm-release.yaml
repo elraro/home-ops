@@ -81,7 +81,7 @@ spec:
         - name: PARSERS
           value: "crowdsecurity/cri-logs"
         - name: COLLECTIONS
-          value: "crowdsecurity/nextcloud crowdsecurity/home-assistant"
+          value: "timokoessler/uptime-kuma crowdsecurity/nextcloud crowdsecurity/home-assistant"
       metrics:
         enabled: false
         serviceMonitor:
